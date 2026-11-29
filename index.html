@@ -103,6 +103,7 @@ svg.i { width: 16px; height: 16px; flex: none; stroke: currentColor; fill: none;
 
 .bar-end { margin-left: auto; display: flex; align-items: center; gap: 12px; flex: none; }
 .when { font-size: 13px; color: hsl(var(--muted-foreground)); }
+@media (max-width: 1360px) { .when { display: none; } }
 .iconbtn {
   display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius-sm); cursor: pointer;
   border: 1px solid hsl(var(--border)); background: hsl(var(--card)); color: hsl(var(--muted-foreground));
@@ -506,6 +507,7 @@ footer .warn-note { color: hsl(var(--muted-foreground)); }
       <a href="#prices" data-view="prices">ดัชนีราคา</a>
       <a href="#k" data-view="k">ค่า K</a>
       <a href="#materials" data-view="materials">ราคาวัสดุ</a>
+      <a href="inspection/">ผู้ตรวจสอบอาคาร</a>
       <a href="#contact" data-view="contact">ติดต่อเรา</a>
     </nav>
     <div class="bar-end">
