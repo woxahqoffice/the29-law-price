@@ -89,7 +89,7 @@ input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:var(-
 .page .pics img{width:100%;height:58mm;object-fit:cover;border:1px solid #888}
 .page .pics.c3{grid-template-columns:1fr 1fr 1fr}.page .pics.c3 img{height:40mm}.page .pics.c3 figure{font-size:8.5pt}
 .page .coverimg{width:100%;max-height:105mm;object-fit:cover;margin:10pt 0}
-.page .logo{display:block;margin:0 auto 8pt;height:30mm}
+.page .logos{display:flex;justify-content:center;align-items:center;gap:12mm;margin:0 auto 8pt}.page .logo{display:block;height:30mm;width:auto}.page .hd29{position:absolute;top:7mm;right:18mm;height:11mm;width:auto}
 .page .bx{border:1.5px solid #000;padding:6pt 10pt;margin-bottom:8pt}
 .empty{color:#888;font-style:italic}
 @media(max-width:980px){.tabs{display:flex}.wrap{grid-template-columns:1fr;padding-top:10px}#prev{position:static;max-height:none}.wrap[data-v=form] #prev,.wrap[data-v=book] #form{display:none}
@@ -211,7 +211,7 @@ const BAD=new Set(['ใช้ไม่ได้','ไม่พร้อมใช
 /* ================= ข้อมูล ================= */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function blank(){const y=new Date().getFullYear()+543;return{id:uid(),upd:Date.now(),
- m:{sector:'อาคารภาครัฐ',fy:String(y),kind:'ตรวจสอบใหญ่ (5ปี)',obj:'อาคาร',date:'',dateTo:'',date2:'',guide:'',time:'09.30-16.30 น.',org1:'',org2:'',unit:'',reg:'',pcols:'2'},
+ m:{sector:'อาคารภาครัฐ',fy:String(y),kind:'ตรวจสอบใหญ่ (5ปี)',obj:'อาคาร',date:'',dateTo:'',date2:'',guide:'',time:'09.30-16.30 น.',org1:'',org2:'',unit:'',reg:'',pcols:'2',l29:'ใส่'},
  b:{name:'',owner:'',no:'',moo:'',road:'',sub:'',dist:'',prov:'',zip:'',tel:'',fax:'',email:'',permit:'',permitNo:'',open:'',openNo:'',ctrl:'',plan:'',struct:[],structNote:'',floors:'',roof:'',height:'',base:'',baseN:'',baseDepth:'',area:'',types:[],rooms:'',built:'',era:'',parkArea:'',parkFloors:'',stairsN:'',liftN:'',escN:'',docs:'',hazard:'',usage:'',r1Date:'',mplan:'',mplanFollow:'',signW:'',signH:'',signSH:'',last:'',lastYear:'',lastBy:'',lastName:'',lastReg:'',yearNo:'1',laws:[L33,L63]},
  tools:{},toolsX:[{n:'',use:'',model:'',cal:''},{n:'',use:'',model:'',cal:''}],stObs:{},tp:{},fx:{},ann:{},mp:{},ip:{},own:{name:'',pos:''},inv:{},perf:{drill:'',t1:'12',t2:'12',t3:'12',by:''},pl:{},plBy:'',st:{},stSum:'',sys:{},p23:{},p24:{},ovr:{},
  team:[{name:'',pos:''}],prep:{name:'',pos:''},chk:{name:'',pos:''},appx:{cert:'',name:'',pos:'',date:''},sg:{type:'',w:'',h:'',area:'',faces:'',hTop:'',hBldg:'',mat:'',weight:'',struct:[],structNote:'',light:'',lp:'',bldg:'',gps:'',last:'',s:[],c:{},rec:[],mp:[],ip:[],stSum:'',sum:''},ph:{}}}
@@ -231,7 +231,7 @@ const PH=(k,l,cap='')=>{const a=R.ph[k]||[];return`<div class="f"><span class="h
 const cap60=t=>{t=String(t).replace(/\s*\(.*?\)\s*$/,'');return t.length>60?t.slice(0,58)+'…':t};
 const PHI=(k,cap)=>{const a=R.ph[k]||[];return`<div class="phi">${a.length?`<div class="ph sm">${thumbs(k,a)}</div>`:''}<label class="up sm">＋ รูปข้อนี้${a.length?' ('+a.length+')':''}<input type="file" accept="image/*" multiple data-ph="${k}" data-cap="${esc(cap60(cap))}"></label></div>`};
 const pc=()=>R.m.pcols==='3'?3:2;
-const PURL=new Map();const src=x=>x.id?'/_blob/'+x.id:x.pid?(PURL.get(x.pid)||''):(x.src||'');
+const PURL=new Map();const L29={src:'../logo.png'};const on29=()=>R.m.l29!=='ไม่ใส่';const cvLogo=()=>{const a=[];if(on29())a.push(L29);if((R.ph.logo||[])[0])a.push(R.ph.logo[0]);return a};const src=x=>x.id?'/_blob/'+x.id:x.pid?(PURL.get(x.pid)||''):(x.src||'');
 const sec=(id,t,body,tag='')=>`<details class="sec" id="s-${id}"${OPEN.has(id)?' open':''}><summary>${t}${tag}</summary><div class="in">${body}</div></details>`;
 const OPEN=new Set(['meta']);
 
@@ -290,7 +290,7 @@ function bookS(){const P=[],m=R.m,b=R.b,g=R.sg;let cur;
  const tagA=(keys)=>keys.flatMap(([k,l])=>(R.ph[k]||[]).map(x=>({...x,cap:'('+l+') '+(x.cap||'')})));
  const maj=m.kind!=='ประจำปี';
  // ปก
- np();if((R.ph.logo||[])[0])cur.push({k:'logo',a:R.ph.logo[0]});cur.push({k:'p',x:'รายงานผลการตรวจสอบป้าย',t:1});
+ np();if(cvLogo().length)cur.push({k:'logo',a:cvLogo()});cur.push({k:'p',x:'รายงานผลการตรวจสอบป้าย',t:1});
  p('ตามมาตรา 32 ทวิ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. 2522',{al:'c',b:1,sz:14});p((m.sector==='อาคารภาครัฐ'?'ประจำปีงบประมาณ ':'ประจำปี พ.ศ. ')+dot(m.fy,6),{al:'c',b:1,sz:14});
  p(dot(b.name,30),{al:'c',b:1,sz:14});p('เจ้าของป้าย '+dot(b.owner,20),{al:'c',b:1,sz:14});p('ประเภทการตรวจสอบ '+m.kind,{al:'c',b:1,sz:14});
  if((R.ph.cover||[])[0])cur.push({k:'cover',a:R.ph.cover[0]});p('โดย',{al:'c',b:1,sz:14,gap:1});p(m.org1,{al:'c',b:1,sz:14});p(m.org2,{al:'c',b:1,sz:14});if(m.reg)p('ผู้ตรวจสอบอาคาร ทะเบียนเลขที่ '+m.reg,{al:'c',sz:12});
@@ -345,7 +345,7 @@ function form(){const s=[];
  s.push(sec('meta','ข้อมูลเล่มรายงาน / ปก',`<div class="g2">${RA('m.sector',['อาคารภาครัฐ','อาคารเอกชน'],'ประเภทอาคาร')}${RA('m.kind',['ประจำปี','ตรวจสอบใหญ่ (5ปี)'],'ประเภทการตรวจสอบ')}</div><div class="g2">${RA('m.obj',['อาคาร','ป้าย'],'สิ่งที่ตรวจสอบ (ป้าย = ใช้รายการตรวจและรูปแบบเล่มสำหรับป้าย)')}</div>
  <div class="g2">${T('b.name','ชื่ออาคาร','อาคารปฏิบัติการ…')}${T('b.owner','หน่วยงาน/เจ้าของผู้ใช้สอยอาคาร')}${T('m.fy','ปีงบประมาณ / ปี พ.ศ.')}${T('m.date','วันที่ตรวจสอบ','19 กุมภาพันธ์ 2568')}${T('m.dateTo','ถึงวันที่ (กรณีตรวจหลายวัน)')}${T('m.time','เวลาที่ตรวจสอบ')}${R.m.kind==='ตรวจสอบใหญ่ (5ปี)'?T('m.date2','ตรวจครั้งที่ 2 เมื่อ (ปีตรวจใหญ่ ≥ 2 ครั้ง)'):''}</div>
  <div class="g2">${T('m.org1','ผู้ตรวจสอบ (บรรทัด 1)','สำนักควบคุมและตรวจสอบอาคาร / บริษัท …')}${T('m.org2','ผู้ตรวจสอบ (บรรทัด 2)','กรมโยธาธิการและผังเมือง')}${T('m.unit','ข้อความท้ายกระดาษ (ขวา)')}${T('m.reg','เลขทะเบียนผู้ตรวจสอบอาคาร (เอกชน)','น.xxxx/25xx หรือ บ.xxxx/25xx')}</div>
- ${RA('m.pcols',['2','3'],'จำนวนรูปต่อแถวในเล่ม (3 = รูปเล็กลง ใส่หลายมุมได้มากขึ้น)')}${PH('logo','ตราหน่วยงาน/โลโก้ (ปก)')}${PH('cover','ภาพหน้าปก')}`));
+ ${RA('m.l29',['ใส่','ไม่ใส่'],'โลโก้ The 29 ในเล่ม (ปกและมุมขวาบนทุกหน้า)')}${RA('m.pcols',['2','3'],'จำนวนรูปต่อแถวในเล่ม (3 = รูปเล็กลง ใส่หลายมุมได้มากขึ้น)')}${PH('logo','ตราหน่วยงาน/โลโก้ (ปก)')}${PH('cover','ภาพหน้าปก')}`));
  s.push(sec('tools','เครื่องมือที่ใช้ในการตรวจสอบ',`<p class="hint">ติ๊กเครื่องมือที่ใช้ ใส่รุ่น/หมายเลขเครื่อง และวันที่สอบเทียบ (ถ้ามี) — ขึ้นเป็นตารางในหน้าขอบเขตการตรวจสอบ</p><p><a class="btn" href="tools.html" target="_blank" rel="noopener">เปิดหน้าเครื่องมือตรวจสอบอาคาร (วิธีใช้ ข้อควรรู้)</a></p>`+TOOLS.map(([n,u,h],i)=>{if(h)return '';const x=R.tools[i]||{};return`<div class="item"><label class="q" style="display:flex;gap:8px;align-items:center"><input type="checkbox" data-tool="${i}"${x.on?' checked':''}><b>${esc(n)}</b></label><div class="hint">${esc(u)}</div>${x.on?`<div class="g2">${T('tools.'+i+'.model','รุ่น / หมายเลขเครื่อง')}${T('tools.'+i+'.cal','วันที่สอบเทียบ / ใบรับรองเลขที่')}</div>`:''}</div>`}).join('')+`<div class="h3">เครื่องมืออื่น ๆ</div>`+R.toolsX.map((x,i)=>`<div class="g2">${T('toolsX.'+i+'.n','ชื่อเครื่องมือ')}${T('toolsX.'+i+'.use','ใช้ตรวจ')}${T('toolsX.'+i+'.model','รุ่น / หมายเลข')}${T('toolsX.'+i+'.cal','วันที่สอบเทียบ')}</div>`).join('')+`<div class="tools"><button type="button" class="btn" id="addTool">+ เพิ่มเครื่องมืออื่น</button></div>`));
  if(R.m.obj==='ป้าย'){formS(s);return s.join('')}
  s.push(sec('b','1. ข้อมูลอาคาร (1.1–1.3)',`<div class="h3">1.1 ชื่ออาคารและสถานที่ตั้ง</div><div class="g2">${T('b.no','เลขที่')}${T('b.moo','หมู่ที่')}${T('b.road','ถนน')}${T('b.sub','ตำบล/แขวง')}${T('b.dist','อำเภอ/เขต')}${T('b.prov','จังหวัด')}${T('b.zip','รหัสไปรษณีย์')}${T('b.tel','โทรศัพท์')}${T('b.fax','โทรสาร')}${T('b.email','อีเมล')}</div>
@@ -411,7 +411,7 @@ function book(){if(R.m.obj==='ป้าย')return bookS();const P=[],m=R.m,b=R.
  const np=()=>{cur=[];P.push(cur)};const p=(x,o={})=>cur.push({k:'p',x,...o});const h=(x,l=2,o={})=>cur.push({k:'h',x,l,...o});
  const tag=(a,l)=>(a||[]).map(x=>({...x,cap:'('+l+') '+(x.cap||'')}));const pics=(k,title)=>{const a=R.ph[k]||[];if(!a.length)return;h(title,3,{al:'c'});cur.push({k:'pics',a})};
  // ปก
- np();if((R.ph.logo||[])[0])cur.push({k:'logo',a:R.ph.logo[0]});cur.push({k:'p',x:'รายงานผลการตรวจสอบอาคาร',t:1});
+ np();if(cvLogo().length)cur.push({k:'logo',a:cvLogo()});cur.push({k:'p',x:'รายงานผลการตรวจสอบอาคาร',t:1});
  p((m.sector==='อาคารภาครัฐ'?'ที่เข้าข่ายต้องตรวจสอบตามมาตรา 32 ทวิ ของภาครัฐ':'ตามมาตรา 32 ทวิ แห่งพระราชบัญญัติควบคุมอาคาร พ.ศ. 2522'),{al:'c',b:1,sz:14});
  p((m.sector==='อาคารภาครัฐ'?'ประจำปีงบประมาณ ':'ประจำปี พ.ศ. ')+dot(m.fy,6),{al:'c',b:1,sz:14});p(dot(b.name,30),{al:'c',b:1,sz:14});p('หน่วยงานที่ใช้สอยอาคาร '+dot(b.owner,20),{al:'c',b:1,sz:14});p('ประเภทการตรวจสอบ'+m.kind,{al:'c',b:1,sz:14});
  if((R.ph.cover||[])[0])cur.push({k:'cover',a:R.ph.cover[0]});p('โดย',{al:'c',b:1,sz:14,gap:1});p(m.org1,{al:'c',b:1,sz:14});p(m.org2,{al:'c',b:1,sz:14});if(m.reg)p('ผู้ตรวจสอบอาคาร ทะเบียนเลขที่ '+m.reg,{al:'c',sz:12});
@@ -520,13 +520,13 @@ function stAuto(){const f=ST.map((s,i)=>[s,R.st[i]||{}]).filter(([s,x])=>x.r===S
  return'จากการตรวจสอบพบสิ่งบอกเหตุที่บ่งชี้ว่าอาคารอาจมีความไม่มั่นคงแข็งแรงเนื่องมาจาก'+f.map(([s,x])=>s[1]+(x.sign?' ('+x.sign+')':'')+(x.rec&&x.rec!==REC[4]?' — '+x.rec+(x.recTxt?' โดย'+x.recTxt:'')+(x.rec===REC[3]&&x.mo?' ทุก '+x.mo+' เดือน':''):'')).join(' และ ')}
 
 /* ================= HTML renderer ================= */
-function pHTML(bk,map=src){const name=R.b.name||'';return bk.map((pg,i)=>`<section class="page">${pg.map(bl=>blk(bl,map)).join('')}${i?`<div class="ft"><span>${esc(R.m.unit?('รายงานผลการตรวจสอบอาคาร '+name):'')}</span><span>${esc(R.m.unit)}  ·  ${i}</span></div>`:''}</section>`).join('')}
+function pHTML(bk,map=src){const name=R.b.name||'';return bk.map((pg,i)=>`<section class="page">${i&&on29()?`<img class="hd29" src="${esc(map(L29))}" alt="The 29">`:''}${pg.map(bl=>blk(bl,map)).join('')}${i?`<div class="ft"><span>${esc(R.m.unit?('รายงานผลการตรวจสอบอาคาร '+name):'')}</span><span>${esc(R.m.unit)}  ·  ${i}</span></div>`:''}</section>`).join('')}
 function blk(b,map){const st=[];if(b.ind)st.push(`padding-left:${b.ind*1.2}em`);if(b.hang)st.push('text-indent:-1.2em;padding-left:'+((b.ind||0)*1.2+1.2)+'em');if(b.sz)st.push(`font-size:${b.sz}pt`);if(b.gap)st.push(`margin-top:${b.gap*10}pt`);if(b.u)st.push('text-decoration:underline');
  const cls=[b.al==='c'?'c':b.al==='j'?'j':'',b.b?'b':''].join(' ')+(b.al==='r'?'" style="text-align:right':'');const S=st.length?` style="${st.join(';')}${b.al==='r'?';text-align:right':''}${b.al==='c'?';text-align:center':''}${b.al==='j'?';text-align:justify':''}"`:` class="${cls}"`;
  if(b.k==='p')return b.t?`<p class="t1"${b.gap?` style="margin-top:${b.gap*30}pt"`:''}>${esc(b.x)}</p>`:`<p${S}${b.b&&st.length?' class="b"':''}>${esc(b.x)}</p>`;
  if(b.k==='h')return`<p class="t${b.l}"${S}>${esc(b.x)}</p>`;
  if(b.k==='box')return`<div class="bx">${b.x.map(x=>`<p class="c b" style="font-size:13pt">${esc(x)}</p>`).join('')}</div>`;
- if(b.k==='logo')return`<img class="logo" src="${esc(map(b.a))}" alt="">`;
+ if(b.k==='logo')return`<div class="logos">${[].concat(b.a).map(x=>`<img class="logo" src="${esc(map(x))}" alt="">`).join('')}</div>`;
  if(b.k==='cover')return`<img class="coverimg" src="${esc(map(b.a))}" alt="">`;
  if(b.k==='pics')return`<div class="pics${pc()===3?' c3':''}">${b.a.map((x,i)=>`<figure><img src="${esc(map(x))}" alt=""><figcaption>${esc(x.cap||'')}</figcaption></figure>`).join('')}</div>`;
  if(b.k==='tbl')return`<table><colgroup>${b.w.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>${b.head?`<thead><tr>${b.head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead>`:''}<tbody>${b.rows.map(r=>r[0]&&r[0].g?`<tr><td colspan="${b.w.length}"><b>${esc(r[0].g)}</b></td></tr>`:`<tr>${r.map((x,i)=>`<td${b.mid.includes(i)?' class="m"':''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;return''}
@@ -545,7 +545,8 @@ async function toDocx(bk,load){const D=window.docx;const F='TH SarabunPSK';const
    if(b.k==='p')kids.push(para(b.x,b,pb()));
    else if(b.k==='h')kids.push(para(b.x,{...b,b:1,sz:b.l===2?14:12},pb()));
    else if(b.k==='box'){if(first&&pi>0){kids.push(new D.Paragraph({pageBreakBefore:true,children:[]}));}kids.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},rows:[new D.TableRow({children:[new D.TableCell({children:b.x.map(x=>para(x,{al:'c',b:1,sz:13}))})]})]}));first=false}
-   else if(b.k==='logo'||b.k==='cover'){kids.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,pageBreakBefore:pb(),spacing:{before:120,after:120},children:[await img(b.a,b.k==='logo'?110:560,b.k==='logo'?110:380)]}))}
+   else if(b.k==='logo'){const ch=[];for(const x of [].concat(b.a)){if(ch.length)ch.push(new D.TextRun({text:'\t\t'}));ch.push(await img(x,110,110))}kids.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,pageBreakBefore:pb(),spacing:{before:120,after:120},children:ch}))}
+    else if(b.k==='cover'){kids.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,pageBreakBefore:pb(),spacing:{before:120,after:120},children:[await img(b.a,560,380)]}))}
    else if(b.k==='pics'){const n=pc(),cw=Math.floor(9354/n),iw=n===3?190:290,ih=n===3?145:215,rows=[];for(let i=0;i<b.a.length;i+=n){const cells=[];for(let j=0;j<n;j++){const x=b.a[i+j];cells.push(new D.TableCell({borders:NB,width:{size:cw,type:D.WidthType.DXA},children:x?[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[await img(x,iw,ih)]}),para(x.cap||'',{al:'c',sz:n===3?9:10})]:[new D.Paragraph('')]}))}rows.push(new D.TableRow({cantSplit:true,children:cells}))}
     if(first&&pi>0){kids.push(new D.Paragraph({pageBreakBefore:true,children:[]}));first=false}kids.push(new D.Table({width:{size:9354,type:D.WidthType.DXA},columnWidths:Array(pc()).fill(Math.floor(9354/pc())),layout:D.TableLayoutType.FIXED,borders:{top:nb,bottom:nb,left:nb,right:nb,insideHorizontal:nb,insideVertical:nb},rows}))}
    else if(b.k==='tbl'){if(first&&pi>0){kids.push(new D.Paragraph({pageBreakBefore:true,children:[]}));first=false}
@@ -554,7 +555,7 @@ async function toDocx(bk,load){const D=window.docx;const F='TH SarabunPSK';const
   }}
  const foot=new D.Footer({children:[new D.Paragraph({border:{top:{style:D.BorderStyle.SINGLE,size:6,color:'000000',space:1}},tabStops:[{type:D.TabStopType.RIGHT,position:9000}],children:[run((R.m.obj==='ป้าย'?'รายงานผลการตรวจสอบป้าย ':'รายงานผลการตรวจสอบอาคาร ')+(R.b.name||''),{sz:9}),new D.TextRun({children:['\t'+(R.m.unit||'')+'  หน้า ',D.PageNumber.CURRENT],font:F,size:26})]})]});
  const doc=new D.Document({creator:'แบบฟอร์มรายงานตรวจสอบอาคาร',title:'รายงานผลการตรวจสอบอาคาร '+(R.b.name||''),styles:{default:{document:{run:{font:F,size:32}}}},
-  sections:[{properties:{titlePage:true,page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1418,right:1134,footer:567}}},footers:{default:foot,first:new D.Footer({children:[new D.Paragraph('')]})},children:kids}]});
+  sections:[{properties:{titlePage:true,page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1418,right:1134,footer:567}}},footers:{default:foot,first:new D.Footer({children:[new D.Paragraph('')]})},headers:{default:new D.Header({children:[new D.Paragraph({alignment:D.AlignmentType.RIGHT,children:on29()?[await img(L29,40,40)]:[]})]}),first:new D.Header({children:[new D.Paragraph('')]})},children:kids}]});
  return D.Packer.toBlob(doc)}
 
 /* ================= รูปภาพ ================= */
@@ -611,7 +612,7 @@ document.getElementById('bDel').onclick=async()=>{if(!await ask('ลบเล่
 async function dl(name,data){if(!Q.dl){try{const b=data instanceof Blob?data:new Blob([data],{type:'text/html;charset=utf-8'});const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);say('ดาวน์โหลดแล้ว: '+name)}catch(e){say('ดาวน์โหลดไม่สำเร็จ')}return}try{await Q.dl.save({filename:name,data});say('ส่งไฟล์แล้ว: '+name)}catch(e){say(e&&e.code==='declined'?'ยกเลิกการดาวน์โหลด':'ดาวน์โหลดไม่สำเร็จ ('+(e&&e.code||'')+')')}}
 const fname=()=>('รายงานตรวจสอบอาคาร '+(R.b.name||'')+' '+(R.m.fy||'')).replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();
 document.getElementById('bDocx').onclick=async()=>{if(!window.docx){say('ตัวสร้างไฟล์ Word ยังโหลดไม่เสร็จ ลองใหม่อีกครั้ง');return}say('กำลังสร้างไฟล์ Word…');try{const blob=await toDocx(book(),loadImg);await dl(fname()+'.docx',blob)}catch(e){say('สร้างไฟล์ Word ไม่สำเร็จ: '+(e.message||e))}};
-document.getElementById('bHtml').onclick=async()=>{say('กำลังรวมรูปเข้าไฟล์…');const bk=book(),m=new Map();for(const pg of bk)for(const b of pg)for(const a of(b.a?(Array.isArray(b.a)?b.a:[b.a]):[])){const s=src(a);if(!m.has(s)){const r=await loadImg(a);m.set(s,r?await toData(r.blob):'')}}
+document.getElementById('bHtml').onclick=async()=>{say('กำลังรวมรูปเข้าไฟล์…');const bk=book(),m=new Map();if(on29()){const r=await loadImg(L29);m.set(src(L29),r?await toData(r.blob):'')}for(const pg of bk)for(const b of pg)for(const a of(b.a?(Array.isArray(b.a)?b.a:[b.a]):[])){const s=src(a);if(!m.has(s)){const r=await loadImg(a);m.set(s,r?await toData(r.blob):'')}}
  const css=[...document.styleSheets].map(s=>{try{return[...s.cssRules].map(r=>r.cssText).join('\n')}catch(e){return''}}).join('\n');
  const html=`<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>${esc(fname())}</title><link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet"><style>${css}\nbody{background:#888}@page{size:A4;margin:0}</style></head><body><div class="book">${pHTML(bk,a=>m.get(src(a))||'')}</div><script>addEventListener('load',()=>setTimeout(()=>print(),800))<\/script></body></html>`;await dl(fname()+'.html',html)};
 const tabs=v=>{document.getElementById('wrap').dataset.v=v;document.getElementById('tF').setAttribute('aria-selected',v==='form');document.getElementById('tB').setAttribute('aria-selected',v==='book');scrollTo(0,0)};
